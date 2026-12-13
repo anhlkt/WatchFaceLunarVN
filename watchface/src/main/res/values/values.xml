@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Lịch âm Việt Nam</string>
+    <string name="lunar_slot">Âm lịch</string>
+    <integer name="wff_version">1</integer>
+</resources>

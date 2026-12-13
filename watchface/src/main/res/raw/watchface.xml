@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450">
+    <Scene backgroundColor="#000000">
+        <PartImage x="0" y="0" width="450" height="450">
+            <Variant mode="AMBIENT" target="alpha" value="90" />
+            <Image resource="classic_dial" />
+        </PartImage>
+
+        <Group name="battery_gauge" x="76" y="187" width="74" height="74">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <PartDraw x="0" y="0" width="74" height="74">
+                <Ellipse x="3" y="3" width="68" height="68">
+                    <Stroke color="#2E5E29" thickness="3" />
+                </Ellipse>
+                <Arc centerX="37" centerY="37" width="68" height="68" startAngle="0" endAngle="0">
+                    <Transform target="endAngle" value="[BATTERY_PERCENT] * 3.6" />
+                    <Stroke color="#69F347" thickness="3" />
+                </Arc>
+            </PartDraw>
+            <PartImage x="24" y="15" width="26" height="20">
+                <Image resource="battery_icon" />
+            </PartImage>
+            <PartText x="5" y="35" width="64" height="24">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="18" color="#FFFFFF">
+                        <Template>%d%%<Parameter expression="[BATTERY_PERCENT]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <Group name="steps_gauge" x="300" y="187" width="74" height="74">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <PartDraw x="0" y="0" width="74" height="74">
+                <Ellipse x="3" y="3" width="68" height="68">
+                    <Stroke color="#53575C" thickness="3" />
+                </Ellipse>
+                <Arc centerX="37" centerY="37" width="68" height="68" startAngle="0" endAngle="0">
+                    <Transform target="endAngle" value="[STEP_PERCENT] * 3.6" />
+                    <Stroke color="#D7DEE4" thickness="3" />
+                </Arc>
+            </PartDraw>
+            <PartImage x="25" y="14" width="24" height="22">
+                <Image resource="steps_icon" />
+            </PartImage>
+            <PartText x="3" y="35" width="68" height="24">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="17" color="#FFFFFF">
+                        <Template>%,d<Parameter expression="[STEP_COUNT]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <AnalogClock x="0" y="0" width="450" height="450">
+            <Variant mode="AMBIENT" target="alpha" value="150" />
+            <HourHand resource="hour_hand" x="218" y="96" width="14" height="135"
+                pivotX="0.5" pivotY="0.9185185" />
+            <MinuteHand resource="minute_hand" x="219" y="51" width="12" height="180"
+                pivotX="0.5" pivotY="0.9388889" />
+            <SecondHand resource="second_hand" x="221" y="27" width="8" height="238"
+                pivotX="0.5" pivotY="0.8109244">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+            </SecondHand>
+        </AnalogClock>
+        <PartImage x="214" y="209" width="22" height="22">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="center_cap" />
+        </PartImage>
+
+        <PartText x="142" y="86" width="166" height="33">
+            <Variant mode="AMBIENT" target="alpha" value="135" />
+            <Text align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="25" weight="MEDIUM" color="#F4F4F4">
+                    <Outline color="#080809" width="2.5">
+                        <Template>%s<Parameter expression="[DAY_OF_WEEK_F]" /></Template>
+                    </Outline>
+                </Font>
+            </Text>
+        </PartText>
+        <PartDraw x="144" y="122" width="162" height="34">
+            <Variant mode="AMBIENT" target="alpha" value="65" />
+            <RoundRectangle x="1" y="1" width="160" height="32" cornerRadiusX="16" cornerRadiusY="16">
+                <Fill color="#0A0A0B" />
+                <Stroke color="#85878A" thickness="1.2" />
+            </RoundRectangle>
+        </PartDraw>
+        <PartImage x="157" y="128" width="21" height="21">
+            <Variant mode="AMBIENT" target="alpha" value="135" />
+            <Image resource="calendar_icon" />
+        </PartImage>
+        <PartText x="180" y="123" width="117" height="32">
+            <Variant mode="AMBIENT" target="alpha" value="150" />
+            <Text align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="19" color="#FAFAFA">
+                    <Template>%s/%s/%d<Parameter expression="[DAY_Z]" /><Parameter expression="[MONTH_Z]" /><Parameter expression="[YEAR]" /></Template>
+                </Font>
+            </Text>
+        </PartText>
+
+        <PartDraw x="128" y="283" width="194" height="35">
+            <Variant mode="AMBIENT" target="alpha" value="95" />
+            <RoundRectangle x="1" y="1" width="192" height="33" cornerRadiusX="16" cornerRadiusY="16">
+                <Fill color="#0A0A0B" />
+                <Stroke color="#F4C96F" thickness="1.4" />
+            </RoundRectangle>
+        </PartDraw>
+        <PartImage x="142" y="290" width="22" height="22">
+            <Variant mode="AMBIENT" target="alpha" value="135" />
+            <Image resource="moon_icon" />
+        </PartImage>
+        <ComplicationSlot slotId="1" displayName="lunar_slot" supportedTypes="LONG_TEXT EMPTY"
+            x="128" y="283" width="194" height="63">
+            <BoundingBox x="0" y="0" width="194" height="63" />
+            <DefaultProviderPolicy primaryProvider="vn.watchface.lunar/vn.watchface.lunar.LunarComplicationService"
+                primaryProviderType="LONG_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+            <Complication type="LONG_TEXT">
+                <PartText x="37" y="1" width="149" height="33">
+                    <Variant mode="AMBIENT" target="alpha" value="150" />
+                    <Text align="CENTER" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="18" color="#FFF2D7">
+                            <Template>%s Âm lịch<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+                <PartText x="0" y="34" width="194" height="27">
+                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Text align="CENTER">
+                        <Font family="SYNC_TO_DEVICE" size="17" color="#D5D6D8">
+                            <Outline color="#080809" width="2.5">
+                                <Template>Năm %s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                            </Outline>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="EMPTY">
+                <PartText x="37" y="1" width="149" height="33">
+                    <Variant mode="AMBIENT" target="alpha" value="150" />
+                    <Text align="CENTER">
+                        <Font family="SYNC_TO_DEVICE" size="18" color="#FFF2D7">— Âm lịch</Font>
+                    </Text>
+                </PartText>
+            </Complication>
+        </ComplicationSlot>
+    </Scene>
+</WatchFace>
